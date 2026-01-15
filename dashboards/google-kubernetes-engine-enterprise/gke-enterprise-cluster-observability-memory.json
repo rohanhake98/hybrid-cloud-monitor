@@ -1,0 +1,293 @@
+{
+  "displayName": "GKE Enterprise Cluster Observability Memory",
+  "dashboardFilters": [],
+  "labels": {},
+  "mosaicLayout": {
+    "columns": 48,
+    "tiles": [
+      {
+        "height": 16,
+        "width": 24,
+        "widget": {
+          "title": "Memory Request % Used",
+          "xyChart": {
+            "chartOptions": {
+              "displayHorizontal": false,
+              "mode": "COLOR"
+            },
+            "dataSets": [
+              {
+                "plotType": "LINE",
+                "targetAxis": "Y1",
+                "timeSeriesQuery": {
+                  "prometheusQuery": "100 *\nlabel_replace(\n    sum by (location, cluster_name) (\n        kubernetes_io:container_memory_used_bytes{monitored_resource=\"k8s_container\"}\n        or \n        kubernetes_io:anthos_container_memory_used_bytes{monitored_resource=\"k8s_container\"}\n    )\n    /\n    sum by (location, cluster_name) (\n        kubernetes_io:container_memory_request_bytes{monitored_resource=\"k8s_container\"}\n        or \n        kubernetes_io:anthos_container_memory_request_bytes{monitored_resource=\"k8s_container\"}\n    ),\n    \"cluster_name\", \"$1\", \"cluster_name\", \"(?:.+/|^)(.+)\"\n)\n",
+                  "unitOverride": "%"
+                }
+              }
+            ],
+            "thresholds": [],
+            "yAxis": {
+              "scale": "LINEAR"
+            }
+          }
+        }
+      },
+      {
+        "xPos": 24,
+        "height": 16,
+        "width": 24,
+        "widget": {
+          "title": "Memory Used",
+          "xyChart": {
+            "chartOptions": {
+              "displayHorizontal": false,
+              "mode": "COLOR"
+            },
+            "dataSets": [
+              {
+                "plotType": "LINE",
+                "targetAxis": "Y1",
+                "timeSeriesQuery": {
+                  "prometheusQuery": "label_replace(\n    sum by (location, cluster_name) (\n        kubernetes_io:container_memory_used_bytes{monitored_resource=\"k8s_container\"}\n        or \n        kubernetes_io:anthos_container_memory_used_bytes{monitored_resource=\"k8s_container\"}\n    ),\n    \"cluster_name\", \"$1\", \"cluster_name\", \"(?:.+/|^)(.+)\"\n)",
+                  "unitOverride": "By"
+                }
+              }
+            ],
+            "thresholds": [],
+            "yAxis": {
+              "scale": "LINEAR"
+            }
+          }
+        }
+      },
+      {
+        "yPos": 16,
+        "height": 16,
+        "width": 24,
+        "widget": {
+          "title": "Requested Memory",
+          "xyChart": {
+            "chartOptions": {
+              "displayHorizontal": false,
+              "mode": "COLOR"
+            },
+            "dataSets": [
+              {
+                "plotType": "LINE",
+                "targetAxis": "Y1",
+                "timeSeriesQuery": {
+                  "prometheusQuery": "label_replace(\n    sum by (location, cluster_name) (\n        kubernetes_io:container_memory_request_bytes{monitored_resource=\"k8s_container\"}\n        or \n        kubernetes_io:anthos_container_memory_request_bytes{monitored_resource=\"k8s_container\"}\n    ),\n    \"cluster_name\", \"$1\", \"cluster_name\", \"(?:.+/|^)(.+)\"\n)",
+                  "unitOverride": "By"
+                }
+              }
+            ],
+            "thresholds": [],
+            "yAxis": {
+              "scale": "LINEAR"
+            }
+          }
+        }
+      },
+      {
+        "yPos": 16,
+        "xPos": 24,
+        "height": 16,
+        "width": 24,
+        "widget": {
+          "title": "Requested Memory Unused",
+          "xyChart": {
+            "chartOptions": {
+              "displayHorizontal": false,
+              "mode": "COLOR"
+            },
+            "dataSets": [
+              {
+                "plotType": "LINE",
+                "targetAxis": "Y1",
+                "timeSeriesQuery": {
+                  "prometheusQuery": "label_replace(\n    sum by (location, cluster_name) (\n        kubernetes_io:container_memory_request_bytes{monitored_resource=\"k8s_container\"}\n        or \n        kubernetes_io:anthos_container_memory_request_bytes{monitored_resource=\"k8s_container\"}\n    )\n    -\n    sum by (location, cluster_name) (\n        kubernetes_io:container_memory_used_bytes{monitored_resource=\"k8s_container\"}\n        or \n        kubernetes_io:anthos_container_memory_used_bytes{monitored_resource=\"k8s_container\"}\n    ),\n    \"cluster_name\", \"$1\", \"cluster_name\", \"(?:.+/|^)(.+)\"\n)",
+                  "unitOverride": "By"
+                }
+              }
+            ],
+            "thresholds": [],
+            "yAxis": {
+              "scale": "LINEAR"
+            }
+          }
+        }
+      },
+      {
+        "yPos": 32,
+        "height": 16,
+        "width": 24,
+        "widget": {
+          "title": "Cluster Memory % Used",
+          "xyChart": {
+            "chartOptions": {
+              "displayHorizontal": false,
+              "mode": "COLOR"
+            },
+            "dataSets": [
+              {
+                "plotType": "LINE",
+                "targetAxis": "Y1",
+                "timeSeriesQuery": {
+                  "prometheusQuery": "100 *\nlabel_replace(\n    sum by (location, cluster_name) (\n        kubernetes_io:node_memory_used_bytes{monitored_resource=\"k8s_node\"}\n        or \n        kubernetes_io:anthos_node_memory_used_bytes{monitored_resource=\"k8s_node\"}\n    )\n    /\n    sum by (location, cluster_name) (\n        kubernetes_io:node_memory_total_bytes{monitored_resource=\"k8s_node\"}\n        or \n        kubernetes_io:anthos_node_memory_total_bytes{monitored_resource=\"k8s_node\"}\n    ),\n    \"cluster_name\", \"$1\", \"cluster_name\", \"(?:.+/|^)(.+)\"\n)",
+                  "unitOverride": "%"
+                }
+              }
+            ],
+            "thresholds": [],
+            "yAxis": {
+              "scale": "LINEAR"
+            }
+          }
+        }
+      },
+      {
+        "yPos": 32,
+        "xPos": 24,
+        "height": 16,
+        "width": 24,
+        "widget": {
+          "title": "Cluster Memory Unused",
+          "xyChart": {
+            "chartOptions": {
+              "displayHorizontal": false,
+              "mode": "COLOR"
+            },
+            "dataSets": [
+              {
+                "plotType": "LINE",
+                "targetAxis": "Y1",
+                "timeSeriesQuery": {
+                  "prometheusQuery": "label_replace(\n    sum by (location, cluster_name) (\n        kubernetes_io:node_memory_total_bytes{monitored_resource=\"k8s_node\"}\n        or \n        kubernetes_io:anthos_node_memory_total_bytes{monitored_resource=\"k8s_node\"}\n    )\n    -\n    sum by (location, cluster_name) (\n        kubernetes_io:node_memory_used_bytes{monitored_resource=\"k8s_node\"}\n        or \n        kubernetes_io:anthos_node_memory_used_bytes{monitored_resource=\"k8s_node\"}\n    ),\n    \"cluster_name\", \"$1\", \"cluster_name\", \"(?:.+/|^)(.+)\"\n)",
+                  "unitOverride": "By"
+                }
+              }
+            ],
+            "thresholds": [],
+            "yAxis": {
+              "scale": "LINEAR"
+            }
+          }
+        }
+      },
+      {
+        "yPos": 48,
+        "height": 16,
+        "width": 24,
+        "widget": {
+          "title": "Cluster Memory % Requested",
+          "xyChart": {
+            "chartOptions": {
+              "displayHorizontal": false,
+              "mode": "COLOR"
+            },
+            "dataSets": [
+              {
+                "plotType": "LINE",
+                "targetAxis": "Y1",
+                "timeSeriesQuery": {
+                  "prometheusQuery": "100 *\nlabel_replace(\n    sum by (location, cluster_name) (\n        kubernetes_io:container_memory_request_bytes{monitored_resource=\"k8s_container\"}\n        or \n        kubernetes_io:anthos_container_memory_request_bytes{monitored_resource=\"k8s_container\"}\n    )\n    /\n    sum by (location, cluster_name) (\n        kubernetes_io:node_memory_allocatable_bytes{monitored_resource=\"k8s_node\"}\n        or \n        kubernetes_io:anthos_node_memory_allocatable_bytes{monitored_resource=\"k8s_node\"}\n    ),\n    \"cluster_name\", \"$1\", \"cluster_name\", \"(?:.+/|^)(.+)\"\n)",
+                  "unitOverride": "%"
+                }
+              }
+            ],
+            "thresholds": [],
+            "yAxis": {
+              "scale": "LINEAR"
+            }
+          }
+        }
+      },
+      {
+        "yPos": 48,
+        "xPos": 24,
+        "height": 16,
+        "width": 24,
+        "widget": {
+          "title": "Cluster Unrequested Memory",
+          "xyChart": {
+            "chartOptions": {
+              "displayHorizontal": false,
+              "mode": "COLOR"
+            },
+            "dataSets": [
+              {
+                "plotType": "LINE",
+                "targetAxis": "Y1",
+                "timeSeriesQuery": {
+                  "prometheusQuery": "label_replace(\n    sum by (location, cluster_name) (\n        kubernetes_io:node_memory_allocatable_bytes{monitored_resource=\"k8s_node\"}\n        or \n        kubernetes_io:anthos_node_memory_allocatable_bytes{monitored_resource=\"k8s_node\"}\n    )\n    -\n    sum by (location, cluster_name) (\n        kubernetes_io:container_memory_request_bytes{monitored_resource=\"k8s_container\"}\n        or \n        kubernetes_io:anthos_container_memory_request_bytes{monitored_resource=\"k8s_container\"}\n    ),\n    \"cluster_name\", \"$1\", \"cluster_name\", \"(?:.+/|^)(.+)\"\n)",
+                  "unitOverride": "By"
+                }
+              }
+            ],
+            "thresholds": [],
+            "yAxis": {
+              "scale": "LINEAR"
+            }
+          }
+        }
+      },
+      {
+        "yPos": 64,
+        "height": 16,
+        "width": 24,
+        "widget": {
+          "title": "Cluster Total Memory",
+          "xyChart": {
+            "chartOptions": {
+              "displayHorizontal": false,
+              "mode": "COLOR"
+            },
+            "dataSets": [
+              {
+                "plotType": "LINE",
+                "targetAxis": "Y1",
+                "timeSeriesQuery": {
+                  "prometheusQuery": "label_replace(\n    sum by (location, cluster_name) (\n        kubernetes_io:node_memory_total_bytes{monitored_resource=\"k8s_node\"}\n    )\n    or\n    sum by (location, cluster_name) (\n        kubernetes_io:anthos_node_memory_total_bytes{monitored_resource=\"k8s_node\"}\n    ),\n    \"cluster_name\", \"$1\", \"cluster_name\", \"(?:.+/|^)(.+)\"\n)\n\n",
+                  "unitOverride": "By"
+                }
+              }
+            ],
+            "thresholds": [],
+            "yAxis": {
+              "scale": "LINEAR"
+            }
+          }
+        }
+      },
+      {
+        "yPos": 64,
+        "xPos": 24,
+        "height": 16,
+        "width": 24,
+        "widget": {
+          "title": "Cluster Allocatable Memory",
+          "xyChart": {
+            "chartOptions": {
+              "displayHorizontal": false,
+              "mode": "COLOR"
+            },
+            "dataSets": [
+              {
+                "plotType": "LINE",
+                "targetAxis": "Y1",
+                "timeSeriesQuery": {
+                  "prometheusQuery": "label_replace(\n    sum by (location, cluster_name) (\n        kubernetes_io:node_memory_allocatable_bytes{monitored_resource=\"k8s_node\"}\n        or\n        kubernetes_io:anthos_node_memory_allocatable_bytes{monitored_resource=\"k8s_node\"}\n    ),\n    \"cluster_name\", \"$1\", \"cluster_name\", \"(?:.+/|^)(.+)\"\n)",
+                  "unitOverride": "By"
+                }
+              }
+            ],
+            "thresholds": [],
+            "yAxis": {
+              "scale": "LINEAR"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+id: varnish
+short_name: Varnish
+display_name: Varnish HTTP Cache
+description: 'The Varnish integration collects cache and session metrics.
+
+  It monitors the number of objects entering and exiting the cache,
+
+  as well as the number of sessions and backend connections.
+
+  The integration also collects Varnish logs and parses them
+
+  into a standardized JSON payload.'

@@ -1,0 +1,187 @@
+{
+  "displayName": "GKE System logs",
+  "dashboardFilters": [],
+  "labels": {},
+  "mosaicLayout": {
+    "columns": 48,
+    "tiles": [
+      {
+        "height": 4,
+        "width": 48,
+        "widget": {
+          "title": "Monthly GKE system log volume",
+          "text": {
+            "content": "",
+            "format": "MARKDOWN",
+            "style": {
+              "backgroundColor": "#FFFFFF",
+              "fontSize": "FS_LARGE",
+              "horizontalAlignment": "H_LEFT",
+              "padding": "P_EXTRA_SMALL",
+              "pointerLocation": "POINTER_LOCATION_UNSPECIFIED",
+              "textColor": "#212121",
+              "verticalAlignment": "V_TOP"
+            }
+          }
+        }
+      },
+      {
+        "yPos": 4,
+        "height": 8,
+        "width": 16,
+        "widget": {
+          "title": "Node Byte Count",
+          "scorecard": {
+            "thresholds": [],
+            "timeSeriesQuery": {
+              "outputFullDuration": false,
+              "prometheusQuery": "sum(\n  increase(\n    logging_googleapis_com:byte_count{\n      monitored_resource=\"k8s_node\",\n      log=~\"^(container-runtime|docker|kube-container-runtime-monitor|kube-logrotate|kube-node-configuration|kube-node-installation|kubelet|kubelet-monitor|node-journal|node-problem-detector)$\"\n    }[30d]\n  )\n)\n",
+              "unitOverride": "By"
+            }
+          }
+        }
+      },
+      {
+        "yPos": 4,
+        "xPos": 16,
+        "height": 8,
+        "width": 16,
+        "widget": {
+          "title": "k8s_container Byte Count",
+          "scorecard": {
+            "thresholds": [],
+            "timeSeriesQuery": {
+              "outputFullDuration": false,
+              "prometheusQuery": "sum(\n  increase (\n    logging_googleapis_com:byte_count{\n      monitored_resource=\"k8s_container\",\n      namespace_name=~\"^(cnrm-system|docker|config-management-system|gatekeeper-system|gke-connect|gke-system|istio-system|knative-serving|monitoring-system|kube-system)$\"\n    }[30d]\n  )\n)",
+              "unitOverride": "By"
+            }
+          }
+        }
+      },
+      {
+        "yPos": 4,
+        "xPos": 32,
+        "height": 8,
+        "width": 16,
+        "widget": {
+          "title": "k8s_pod Byte Count",
+          "scorecard": {
+            "thresholds": [],
+            "timeSeriesQuery": {
+              "outputFullDuration": false,
+              "prometheusQuery": "sum(\n  increase (\n    logging_googleapis_com:byte_count{\n      monitored_resource=\"k8s_pod\",\n      namespace_name=~\"^(cnrm-system|docker|config-management-system|gatekeeper-system|gke-connect|gke-system|istio-system|knative-serving|monitoring-system|kube-system)$\"\n    }[30d]\n  )\n)",
+              "unitOverride": "By"
+            }
+          }
+        }
+      },
+      {
+        "yPos": 12,
+        "height": 8,
+        "width": 48,
+        "widget": {
+          "title": "Adjustable log volume charts",
+          "text": {
+            "content": "Use these charts to view the GKE system log volume over time. Use the time range selector to adjust the time range.",
+            "format": "RAW",
+            "style": {
+              "backgroundColor": "#FFFFFF",
+              "fontSize": "FS_LARGE",
+              "horizontalAlignment": "H_LEFT",
+              "padding": "P_EXTRA_SMALL",
+              "pointerLocation": "POINTER_LOCATION_UNSPECIFIED",
+              "textColor": "#212121",
+              "verticalAlignment": "V_TOP"
+            }
+          }
+        }
+      },
+      {
+        "yPos": 20,
+        "height": 16,
+        "width": 16,
+        "widget": {
+          "title": "GKE system logs – node logs",
+          "xyChart": {
+            "chartOptions": {
+              "displayHorizontal": false,
+              "mode": "COLOR"
+            },
+            "dataSets": [
+              {
+                "plotType": "STACKED_AREA",
+                "targetAxis": "Y1",
+                "timeSeriesQuery": {
+                  "prometheusQuery": "sum by (project_id) (\n  increase(\n    logging_googleapis_com:byte_count{\n      monitored_resource=\"k8s_node\",\n      log=~\"^(container-runtime|docker|kube-container-runtime-monitor|kube-logrotate|kube-node-configuration|kube-node-installation|kubelet|kubelet-monitor|node-journal|node-problem-detector)$\"\n    }\n  [1d])\n)\n",
+                  "unitOverride": "By"
+                }
+              }
+            ],
+            "thresholds": [],
+            "yAxis": {
+              "scale": "LINEAR"
+            }
+          }
+        }
+      },
+      {
+        "yPos": 20,
+        "xPos": 16,
+        "height": 16,
+        "width": 16,
+        "widget": {
+          "title": "GKE system logs – k8s_container logs",
+          "xyChart": {
+            "chartOptions": {
+              "displayHorizontal": false,
+              "mode": "COLOR"
+            },
+            "dataSets": [
+              {
+                "plotType": "STACKED_AREA",
+                "targetAxis": "Y1",
+                "timeSeriesQuery": {
+                  "prometheusQuery": "sum by (project_id) (\n  increase(\n    logging_googleapis_com:byte_count{\n      monitored_resource=\"k8s_container\",\n      namespace_name=~\"^(cnrm-system|docker|config-management-system|gatekeeper-system|gke-connect|gke-system|istio-system|knative-serving|monitoring-system|kube-system)$\"\n    }[1d]\n  )\n)\n",
+                  "unitOverride": "By"
+                }
+              }
+            ],
+            "thresholds": [],
+            "yAxis": {
+              "scale": "LINEAR"
+            }
+          }
+        }
+      },
+      {
+        "yPos": 20,
+        "xPos": 32,
+        "height": 16,
+        "width": 16,
+        "widget": {
+          "title": "GKE system logs – k8s_pod",
+          "xyChart": {
+            "chartOptions": {
+              "displayHorizontal": false,
+              "mode": "COLOR"
+            },
+            "dataSets": [
+              {
+                "plotType": "STACKED_AREA",
+                "targetAxis": "Y1",
+                "timeSeriesQuery": {
+                  "prometheusQuery": "sum by (project_id) (\n  increase(\n    logging_googleapis_com:byte_count{\n      monitored_resource=\"k8s_pod\",\n      namespace_name=~\"^(cnrm-system|docker|config-management-system|gatekeeper-system|gke-connect|gke-system|istio-system|knative-serving|monitoring-system|kube-system)$\"\n    }[1d]\n  )\n)\n",
+                  "unitOverride": "By"
+                }
+              }
+            ],
+            "thresholds": [],
+            "yAxis": {
+              "scale": "LINEAR"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

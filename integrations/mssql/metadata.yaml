@@ -1,0 +1,9 @@
+id: mssql
+short_name: SQL Server
+display_name: Microsoft SQL Server
+description: 'The Microsoft SQL Server integration collects metrics from your SQL
+  Server
+
+  instances. The metrics provide transaction-rate information and also data on
+
+  open connections.'

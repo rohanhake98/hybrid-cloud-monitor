@@ -1,0 +1,11 @@
+id: activemq
+short_name: ActiveMQ
+display_name: Apache ActiveMQ
+description: 'The Apache ActiveMQ integration writes logs and collects storage usage
+  and
+
+  message metrics. Storage metrics include memory and disk usage.
+
+  Message metrics include number of waiting messages, average wait time,
+
+  and expired messages.'

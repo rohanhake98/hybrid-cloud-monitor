@@ -1,0 +1,149 @@
+{
+  "displayName": "SAP Netweaver Availability Monitoring",
+  "dashboardFilters": [
+    {
+      "filterType": "SYSTEM_METADATA_LABEL",
+      "labelKey": "name",
+      "stringValue": "",
+      "templateVariable": "",
+      "valueType": "STRING"
+    },
+    {
+      "filterType": "METRIC_LABEL",
+      "labelKey": "sid",
+      "stringValue": "",
+      "templateVariable": "",
+      "valueType": "STRING"
+    }
+  ],
+  "labels": {},
+  "mosaicLayout": {
+    "columns": 48,
+    "tiles": [
+      {
+        "height": 16,
+        "width": 48,
+        "widget": {
+          "title": "Netweaver System Availability",
+          "xyChart": {
+            "chartOptions": {
+              "displayHorizontal": false,
+              "mode": "COLOR"
+            },
+            "dataSets": [
+              {
+                "plotType": "LINE",
+                "targetAxis": "Y1",
+                "timeSeriesQuery": {
+                  "prometheusQuery": "label_replace(\n  count by (metadata_system_labels_name, sid, instance_nr) (\n    workload_googleapis_com:sap_nw_availability{monitored_resource=\"gce_instance\"} == 1\n  ),\n  \"status\", \"Online\", \"\", \"\"\n)\n\n"
+                }
+              },
+              {
+                "plotType": "LINE",
+                "targetAxis": "Y1",
+                "timeSeriesQuery": {
+                  "prometheusQuery": "label_replace(\n  count by (metadata_system_labels_name, sid, instance_nr) (\n    workload_googleapis_com:sap_nw_availability{monitored_resource=\"gce_instance\"} != 1\n  ),\n  \"status\", \"Unknown state\", \"\", \"\"\n)\n\n"
+                }
+              }
+            ],
+            "thresholds": [],
+            "timeshiftDuration": "0s",
+            "yAxis": {
+              "scale": "LINEAR"
+            }
+          }
+        }
+      },
+      {
+        "yPos": 16,
+        "height": 16,
+        "width": 48,
+        "widget": {
+          "title": "Netweaver Service Availability",
+          "xyChart": {
+            "chartOptions": {
+              "displayHorizontal": false,
+              "mode": "COLOR"
+            },
+            "dataSets": [
+              {
+                "plotType": "LINE",
+                "targetAxis": "Y1",
+                "timeSeriesQuery": {
+                  "prometheusQuery": "label_replace(\n  count by (metadata_system_name, sid, instance_nr, service_name) (\n    workload_googleapis_com:sap_nw_service{monitored_resource=\"gce_instance\"} == 1\n  ),\n  \"status\", \"Running\", \"\", \"\"\n)\n\n"
+                }
+              },
+              {
+                "plotType": "LINE",
+                "targetAxis": "Y1",
+                "timeSeriesQuery": {
+                  "prometheusQuery": "label_replace(\n  count by (metadata_system_name, sid, instance_nr, service_name) (\n    workload_googleapis_com:sap_nw_service{monitored_resource=\"gce_instance\"} == 0\n  ),\n  \"status\", \"Not running\", \"\", \"\"\n)\n\n"
+                }
+              }
+            ],
+            "thresholds": [],
+            "timeshiftDuration": "0s",
+            "yAxis": {
+              "scale": "LINEAR"
+            }
+          }
+        }
+      },
+      {
+        "yPos": 32,
+        "height": 16,
+        "width": 48,
+        "widget": {
+          "title": "Pacemaker Resource Status",
+          "xyChart": {
+            "chartOptions": {
+              "displayHorizontal": false,
+              "mode": "COLOR"
+            },
+            "dataSets": [
+              {
+                "plotType": "LINE",
+                "targetAxis": "Y1",
+                "timeSeriesQuery": {
+                  "prometheusQuery": "label_replace(\n  sum(workload_googleapis_com:sap_cluster_resources{monitored_resource=\"gce_instance\"} == 3),\n  \"status\", \"Running\", \"\", \"\"\n)"
+                }
+              },
+              {
+                "plotType": "LINE",
+                "targetAxis": "Y1",
+                "timeSeriesQuery": {
+                  "prometheusQuery": "label_replace(\n  sum(workload_googleapis_com:sap_cluster_resources{monitored_resource=\"gce_instance\"} == 2),\n  \"status\", \"Starting\", \"\", \"\"\n)"
+                }
+              },
+              {
+                "plotType": "LINE",
+                "targetAxis": "Y1",
+                "timeSeriesQuery": {
+                  "prometheusQuery": "label_replace(\n  sum(workload_googleapis_com:sap_cluster_resources{monitored_resource=\"gce_instance\"} == 1),\n  \"status\", \"Stopped\", \"\", \"\"\n)"
+                }
+              },
+              {
+                "plotType": "LINE",
+                "targetAxis": "Y1",
+                "timeSeriesQuery": {
+                  "prometheusQuery": "label_replace(\n  sum(workload_googleapis_com:sap_cluster_resources{monitored_resource=\"gce_instance\"} == 0),\n  \"status\", \"Failed\", \"\", \"\"\n)"
+                }
+              },
+              {
+                "plotType": "LINE",
+                "targetAxis": "Y1",
+                "timeSeriesQuery": {
+                  "prometheusQuery": "label_replace(\n  sum(\n    workload_googleapis_com:sap_cluster_resources{monitored_resource=\"gce_instance\"}\n    unless (\n      workload_googleapis_com:sap_cluster_resources == 3 or\n      workload_googleapis_com:sap_cluster_resources == 2 or\n      workload_googleapis_com:sap_cluster_resources == 1 or\n      workload_googleapis_com:sap_cluster_resources == 0\n    )\n  ),\n  \"status\", \"Unknown\", \"\", \"\"\n)"
+                }
+              }
+            ],
+            "thresholds": [],
+            "yAxis": {
+              "scale": "LINEAR"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

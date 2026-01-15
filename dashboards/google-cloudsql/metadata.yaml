@@ -1,0 +1,28 @@
+sample_dashboards:
+  -
+    category: Cloud SQL
+    id: cloudsql-general
+    display_name: Cloud SQL - General
+    description: |-
+      This dashboard has charts displaying logs from Cloud SQL as well as charts of instance states and network throughput.
+    related_integrations:
+      - id: cloud_sql
+        platform: GCP
+  -
+    category: Cloud SQL
+    id: cloudsql-replica
+    display_name: Cloud SQL - Replica
+    description: |-
+      This dashboard has charts displaying information about replica states and replica performance from Cloud SQL.
+    related_integrations:
+      - id: cloud_sql
+        platform: GCP
+  -
+    category: Cloud SQL
+    id: cloudsql-transactions
+    display_name: Cloud SQL - Transactions
+    description: |-
+      This dashboard has charts displaying information regarding transactions and queries from MySQL, PostgreSQL, and SQL Server in Cloud SQL as well as charts relating to network activity.
+    related_integrations:
+      - id: cloud_sql
+        platform: GCP

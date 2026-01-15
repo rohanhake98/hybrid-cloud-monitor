@@ -1,0 +1,37 @@
+{
+  "displayName": "GKE Enterprise Cluster Observability Kubernetes Events",
+  "dashboardFilters": [],
+  "labels": {},
+  "mosaicLayout": {
+    "columns": 48,
+    "tiles": [
+      {
+        "height": 16,
+        "width": 24,
+        "widget": {
+          "title": "Container Error Logs/Sec.",
+          "xyChart": {
+            "chartOptions": {
+              "displayHorizontal": false,
+              "mode": "COLOR"
+            },
+            "dataSets": [
+              {
+                "plotType": "LINE",
+                "targetAxis": "Y1",
+                "timeSeriesQuery": {
+                  "prometheusQuery": "sum by (location, cluster_name) (\n    rate(logging_googleapis_com:log_entry_count{monitored_resource=\"k8s_container\", severity=~\"^ERROR|CRITICAL|ALERT|EMERGENCY$\"}[${__interval}])\n)",
+                  "unitOverride": "1/s"
+                }
+              }
+            ],
+            "thresholds": [],
+            "yAxis": {
+              "scale": "LINEAR"
+            }
+          }
+        }
+      }
+    ]
+  }
+}
